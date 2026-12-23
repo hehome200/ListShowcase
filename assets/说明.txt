@@ -1,0 +1,12 @@
+此目录用于放置手动替换的素材，路径在 ../data.mjs 中填写（相对 index.html）。
+
+常用替换方式：
+1. 封面图：把封面图片放到这里（建议 1920x1080，如 cover.jpg），
+   然后在 data.mjs 的 cover.image 填入 'assets/cover.jpg'。
+   封面两个入口的点击区域在 cover.entries[].hotspot 中按 1920x1080 坐标调整（x/y/w/h，单位 px）。
+2. 板块页背景图：把背景图片放到这里，在 data.mjs 的 sectionBackground 填入 'assets/bg.jpg'。
+3. 整页图片：把某一页图片放到这里，在对应 item.page.image 填入 'assets/page.jpg'
+   （填了 image 后该页直接用图片显示，不再显示自动排版的标题和卡片）。
+4. 卡片头像：把头像图片放到这里，在对应 card.photo 填入 'assets/photo.jpg'。
+
+修改 data.mjs 后刷新页面即可生效，无需重新打包。

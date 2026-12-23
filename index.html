@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>全国工商联历届领导班子名单</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=20261223e">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+
+    <!-- 封面 -->
+    <section id="cover" class="screen show" aria-label="封面">
+      <div class="cover-bg" aria-hidden="true">
+        <svg class="mountains" viewBox="0 0 1920 560" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e65a2a" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#a80009" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d83a16" stop-opacity=".8"/>
+              <stop offset="1" stop-color="#9c0008" stop-opacity=".15"/>
+            </linearGradient>
+            <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b80a0a" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#7c0006" stop-opacity=".95"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#far)" d="M0 300 L130 232 L250 274 L390 178 L500 224 L640 140 L760 216 L880 168 L1010 244 L1130 190 L1260 126 L1380 208 L1500 164 L1640 228 L1780 186 L1920 246 L1920 560 L0 560 Z"/>
+          <path fill="url(#mid)" d="M0 372 L150 305 L300 352 L430 268 L560 322 L700 242 L830 318 L960 270 L1090 346 L1220 288 L1350 238 L1480 316 L1620 274 L1760 348 L1920 296 L1920 560 L0 560 Z"/>
+          <path fill="url(#near)" d="M0 442 L180 388 L340 436 L500 376 L660 438 L820 394 L980 452 L1140 408 L1300 456 L1470 402 L1640 448 L1800 418 L1920 452 L1920 560 L0 560 Z"/>
+          <g fill="none" stroke="#ffd98a" stroke-opacity=".38" stroke-width="2">
+            <path d="M0 300 L130 232 L250 274 L390 178 L500 224 L640 140 L760 216 L880 168 L1010 244 L1130 190 L1260 126 L1380 208 L1500 164 L1640 228 L1780 186 L1920 246"/>
+            <path d="M0 372 L150 305 L300 352 L430 268 L560 322 L700 242 L830 318 L960 270 L1090 346 L1220 288 L1350 238 L1480 316 L1620 274 L1760 348 L1920 296" stroke-opacity=".28"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ornament tl" aria-hidden="true"><span class="dots"><i></i><i></i><i></i><i></i></span><span class="rule"></span></div>
+      <div class="ornament br" aria-hidden="true"><span class="rule"></span><span class="dots"><i></i><i></i><i></i><i></i></span></div>
+      <canvas id="cover-particles" width="1920" height="1080" aria-hidden="true"></canvas>
+      <h1 id="cover-title" class="cover-title"></h1>
+      <div id="cover-entries" class="cover-entries"></div>
+    </section>
+
+    <!-- 板块页 -->
+    <section id="section" class="screen" aria-label="名单板块">
+      <div class="section-bg" aria-hidden="true"></div>
+      <div class="nav-wrap">
+        <div id="nav-mask" class="nav-mask">
+          <div id="nav-list" class="nav-list"></div>
+        </div>
+        <div id="nav-hint" class="nav-hint hide" aria-hidden="true">
+          <svg viewBox="0 0 72 72">
+            <g class="hint-arrows" fill="none" stroke="#fff6dc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M36 13v46"/>
+              <path d="M25 24l11-11 11 11"/>
+              <path d="M25 48l11 11 11-11"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="content-wrap">
+        <div id="page" class="page"></div>
+      </div>
+      <button id="back" class="back-btn" aria-label="返回封面">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h11a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+
+    <div id="ripple-layer" aria-hidden="true"></div>
+  </div>
+</div>
+<dialog id="manage" aria-label="文件管理">
+  <div class="manage-box">
+    <div class="manage-head">
+      <h2>文件管理</h2>
+      <button type="button" id="manage-close" class="manage-close">关闭</button>
+    </div>
+    <p class="manage-tip">点击右上角齿轮按钮或按 Ctrl + Shift + M 打开。可上传名单 CSV 与人物照片替换内容页数据，也可替换首页/内容页背景；上传内容保存在本机浏览器存储中，如需恢复内置模板示例请点对应行“恢复默认”。</p>
+    <div class="manage-rows">
+      <div class="manage-row">
+        <div class="manage-thumb cover" id="thumb-coverBg"><span>内置封面</span></div>
+        <div class="manage-meta">
+          <b>首页背景</b>
+          <small id="status-coverBg">使用内置封面</small>
+          <label class="manage-check"><input type="checkbox" id="cover-hotspot-only"> 背景图已含标题/按钮（仅保留透明点击热点）</label>
+        </div>
+        <div class="manage-actions">
+          <button type="button" class="manage-btn" data-pick="coverBg">替换图片</button>
+          <button type="button" class="manage-btn ghost" data-reset="coverBg">恢复默认</button>
+        </div>
+      </div>
+      <div class="manage-row">
+        <div class="manage-thumb section" id="thumb-sectionBg"><span>内置内容页背景</span></div>
+        <div class="manage-meta">
+          <b>内容页背景</b>
+          <small id="status-sectionBg">使用内置米色背景</small>
+        </div>
+        <div class="manage-actions">
+          <button type="button" class="manage-btn" data-pick="sectionBg">替换图片</button>
+          <button type="button" class="manage-btn ghost" data-reset="sectionBg">恢复默认</button>
+        </div>
+      </div>
+      <div class="manage-row">
+        <div class="manage-thumb data" id="thumb-dataCsv"><span>默认示例</span></div>
+        <div class="manage-meta">
+          <b>内容页名单数据（CSV）</b>
+          <small id="status-dataCsv">使用 data.mjs 内置示例数据</small>
+        </div>
+        <div class="manage-actions">
+          <button type="button" class="manage-btn" data-pick="dataCsv">上传 CSV</button>
+          <button type="button" class="manage-btn ghost" data-reset="dataCsv">恢复默认</button>
+        </div>
+      </div>
+      <div class="manage-row">
+        <div class="manage-thumb photos" id="thumb-photos"><span>无照片</span></div>
+        <div class="manage-meta">
+          <b>人物照片（可多选）</b>
+          <small id="status-photos">未上传，CSV 中照片列按路径读取</small>
+        </div>
+        <div class="manage-actions">
+          <button type="button" class="manage-btn" data-pick="photos">上传照片</button>
+          <button type="button" class="manage-btn ghost" data-reset="photos">清空照片</button>
+        </div>
+      </div>
+    </div>
+    <details class="manage-format">
+      <summary>CSV 格式说明（点击展开）</summary>
+      <p>UTF-8 编码，第一行为表头：<code>板块,板块名称,条目,标题,副标题,职务标题,照片,简介,职务名单,任期</code></p>
+      <ul>
+        <li><b>板块</b>：填 1、2… 决定所属板块，按出现顺序排列；<b>板块名称</b>为板块标识文字</li>
+        <li><b>条目</b>：左侧导航按钮文字；双行按钮用 <code>|</code> 分隔，例如 <code>2024年01月|2024年06月</code></li>
+        <li><b>标题 / 副标题</b>：内容页左上角标题与副标题（板块一“领导班子名单”的副标题放职位，如 <code>主任委员、副主任委员、秘书长</code>；板块二放时段+党组组成名单）</li>
+        <li><b>职务标题</b>：照片上方居中显示的职务名称</li>
+        <li><b>照片</b>：填照片文件名（如 <code>example.jpg</code>），与本弹窗上传的照片文件名一致即可；也可直接填 <code>assets/xxx.jpg</code></li>
+        <li><b>简介</b>：人物简介，段落之间用 <code>|</code> 分隔（页面自动段首缩进两字符）</li>
+        <li><b>职务名单</b>：多行用 <code>;</code> 分隔，每行写成 <code>职务:内容</code>；多个姓名用空格分隔，人名不会断行</li>
+        <li><b>任期</b>（可选）：填写后显示在内容页底部居中，如 <code>1953年10月-1956年12月</code>；留空则不显示</li>
+      </ul>
+      <p>每行代表一个左侧条目 / 一页单人详情。表格中用英文逗号分隔列，含逗号的单元格请用英文双引号包裹。</p>
+    </details>
+    <input id="pick-coverBg" type="file" accept="image/*" hidden>
+    <input id="pick-sectionBg" type="file" accept="image/*" hidden>
+    <input id="pick-dataCsv" type="file" accept=".csv,text/csv" hidden>
+    <input id="pick-photos" type="file" accept="image/*" multiple hidden>
+    <p id="manage-msg" class="manage-msg" role="status"></p>
+    <p class="manage-foot">首页背景整张铺满封面：默认仍显示内置标题与两个按钮；若背景图本身已含标题和按钮，勾选“仅保留透明点击热点”。热点位置在 data.mjs 的 cover.entries[].hotspot 中调整（1920×1080 坐标）。示例 CSV 见 assets/名单数据示例.csv。</p>
+  </div>
+</dialog>
+<script type="module" src="app.mjs?v=20261224a"></script>
+</body>
+</html>
